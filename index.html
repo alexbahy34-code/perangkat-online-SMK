@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIAP - SMK Negeri 1 Maluku Tengah</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(90deg, #3A7BD5, #00D2FF);
+      min-height: 100vh;
+      color: #2c3e50;
+    }
+    
+    .header {
+      background: linear-gradient(90deg, #3A7BD5, #00D2FF);
+      padding: 15px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    .logo {
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      line-height: 1.3;
+    }
+    
+    @media (min-width: 768px) {
+      .header { padding: 20px 40px; }
+      .logo { font-size: 24px; }
+    }
+    
+    .login-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      padding: 10px 20px;
+      border: 2px solid white;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    
+    .login-btn:hover {
+      background: white;
+      color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 15px;
+    }
+    
+    @media (min-width: 768px) {
+      .container { padding: 40px 20px; }
+    }
+    
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    @media (min-width: 768px) {
+      .page-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+      }
+    }
+    
+    .filter-section {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    
+    @media (min-width: 768px) {
+      .filter-section {
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+    }
+    
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    @media (min-width: 640px) {
+      .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (min-width: 1024px) {
+      .filter-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+    
+    .filter-group label {
+      display: block;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e8ed;
+      border-radius: 10px;
+      font-size: 14px;
+      background: white;
+      transition: all 0.3s;
+    }
+    
+    select:focus, input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: stretch;
+      flex-direction: column;
+    }
+    
+    @media (min-width: 640px) {
+      .filter-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 15px;
+      }
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    
+    @media (min-width: 640px) {
+      .btn {
+        width: auto;
+        padding: 12px 30px;
+      }
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102,126,234,0.6);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn-secondary {
+      background: #ecf0f1;
+      color: #7f8c8d;
+    }
+    
+    .btn-secondary:hover {
+      background: #bdc3c7;
+    }
+    
+    .info-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    @media (min-width: 768px) {
+      .info-bar {
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+    }
+    
+    .rpp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    @media (min-width: 640px) {
+      .rpp-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (min-width: 1024px) {
+      .rpp-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+    
+    @media (min-width: 1400px) {
+      .rpp-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    
+    .rpp-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rpp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    @media (min-width: 768px) {
+      .rpp-card { padding: 24px; }
+    }
+    
+    .rpp-card:hover {
+      box-shadow: 0 8px 30px rgba(102,126,234,0.3);
+      transform: translateY(-4px);
+    }
+    
+    .rpp-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    
+    @media (min-width: 768px) {
+      .rpp-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+    }
+    
+    .rpp-info {
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #7f8c8d;
+    }
+    
+    @media (min-width: 768px) {
+      .rpp-info {
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+    }
+    
+    .rpp-info strong {
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    
+    .rpp-footer {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #ecf0f1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .download-link {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    
+    .download-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+    }
+    
+    .upload-section {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    @media (min-width: 768px) {
+      .upload-section { padding: 30px; }
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    
+    input[type="file"] {
+      padding: 10px;
+      background: #f8f9fa;
+      border: 2px dashed #e1e8ed;
+      border-radius: 10px;
+      width: 100%;
+    }
+    
+    .message {
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .message.success {
+      background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .message.error {
+      background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .loading {
+      display: block;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .loading.hidden {
+      display: none;
+    }
+    
+    .spinner {
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+      overflow-x: auto;
+    }
+    
+    @media (min-width: 768px) {
+      .tabs {
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+    }
+    
+    .tab {
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    
+    @media (min-width: 768px) {
+      .tab {
+        padding: 12px 24px;
+        font-size: 16px;
+      }
+    }
+    
+    .tab:hover {
+      color: white;
+    }
+    
+    .tab.active {
+      color: white;
+      border-bottom-color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .password-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .password-modal.active {
+      display: flex;
+    }
+    
+    .password-section {
+      max-width: 400px;
+      width: 100%;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+    }
+    
+    @media (min-width: 768px) {
+      .password-section {
+        padding: 40px;
+      }
+    }
+    
+    .password-section h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+      font-size: 20px;
+    }
+    
+    @media (min-width: 768px) {
+      .password-section h2 {
+        font-size: 24px;
+      }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: #7f8c8d;
+      cursor: pointer;
+      padding: 5px;
+      line-height: 1;
+    }
+
+    .close-modal:hover {
+      color: #2c3e50;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: white;
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    
+    small {
+      display: block;
+      margin-top: 5px;
+      color: #95a5a6;
+      font-size: 12px;
+    }
+
+    .loading-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .loading-card .spinner {
+      border-color: rgba(102,126,234,0.3);
+      border-top-color: #667eea;
+    }
+
+    .loading-card p {
+      color: #2c3e50;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">SMK NEGERI 1 MALUKU TENGAH</div>
+    <button class="login-btn" onclick="showPasswordModal()">Login Guru</button>
+  </div>
+
+  <div id="passwordModal" class="password-modal">
+    <div class="password-section">
+      <button class="close-modal" onclick="closePasswordModal()">×</button>
+      <h2>Login Guru</h2>
+      <div class="form-group" style="margin-top: 20px;">
+        <input type="password" id="passwordInput" placeholder="Masukkan Password" style="text-align: center;">
+      </div>
+      <button class="btn btn-primary" onclick="checkPassword()" style="width: 100%;">Masuk</button>
+      <div id="passwordError" class="message error" style="margin-top: 15px;"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('perangkat')">Perangkat Ajar</button>
+      <button id="uploadTab" class="tab" style="display: none;" onclick="showTab('upload')">Upload RPP</button>
+    </div>
+
+    <div id="perangkatTab" class="tab-content active">
+      <h1 class="page-title">Perangkat Ajar</h1>
+
+      <div class="filter-section">
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label>Mata Pelajaran</label>
+            <select id="filterMapel">
+              <option value="">-- Semua Mata Pelajaran --</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Kelas</label>
+            <select id="filterKelas">
+              <option value="">-- Semua Kelas --</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Program Keahlian</label>
+            <select id="filterProgram">
+              <option value="">-- Semua Program Keahlian --</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-secondary" onclick="resetFilter()">Reset</button>
+          <button class="btn btn-primary" onclick="applyFilter()">Terapkan Filter</button>
+        </div>
+      </div>
+
+      <div class="info-bar">
+        <div id="infoText">Memuat data...</div>
+      </div>
+
+      <div id="rppGrid" class="rpp-grid">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <p>Memuat data...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="uploadTabContent" class="tab-content">
+      <h1 class="page-title">Upload RPP Baru</h1>
+      <div class="upload-section">
+        <div id="uploadMessage" class="message"></div>
+        <form id="uploadForm">
+          <div class="form-group">
+            <label>Judul RPP *</label>
+            <input type="text" id="judulRPP" placeholder="Masukkan judul RPP" required>
+          </div>
+          <div class="form-group">
+            <label>Mata Pelajaran *</label>
+            <select id="mataPelajaran" required>
+              <option value="">-- Pilih Mata Pelajaran --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Kelas *</label>
+            <select id="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option value="X">X</option>
+              <option value="XI">XI</option>
+              <option value="XII">XII</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Program Keahlian *</label>
+            <select id="programKeahlian" required>
+              <option value="">-- Pilih Program Keahlian --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nama Guru *</label>
+            <select id="namaGuru" required>
+              <option value="">-- Pilih Nama Guru --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Upload File RPP (PDF/DOC/DOCX) *</label>
+            <input type="file" id="fileRPP" accept=".pdf,.doc,.docx" required>
+            <small>Maksimal ukuran file: 10MB</small>
+          </div>
+          <div class="loading hidden">
+            <div class="spinner"></div>
+            <p style="color: #2c3e50;">Mengupload file...</p>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Upload RPP</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GANTI DENGAN URL DEPLOY ANDA
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwpg4JIf48swB6g1iqq37KebLti4w3jRlSPtz9Xcad_dzjo2P2vmLdmZ-B0x3JgOyLC/exec';
+    
+    let allRPPData = [];
+    let filteredData = [];
+    let isLoggedIn = false;
+
+    // Fungsi untuk membuat request dengan timeout
+    function fetchWithTimeout(url, options, timeout = 10000) {
+      return Promise.race([
+        fetch(url, options),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Request timeout')), timeout)
+        )
+      ]);
+    }
+
+    // Fungsi API yang diperbaiki
+    async function callAPI(method, data = {}) {
+      try {
+        console.log('Calling API:', method, data);
+        
+        // Build URL with parameters
+        let url = `${API_URL}?action=api&method=${method}`;
+        
+        // Add specific parameters for certain methods
+        if (method === 'validatePassword' && data.password) {
+          url += `&password=${encodeURIComponent(data.password)}`;
+        } else if (method === 'incrementDownload' && data.judul) {
+          url += `&judul=${encodeURIComponent(data.judul)}`;
+        }
+        
+        let options = {
+          method: 'GET',
+          redirect: 'follow'
+        };
+        
+        // Special handling for POST methods
+        if (method === 'uploadRPP') {
+          url = `${API_URL}?action=api`;
+          options = {
+            method: 'POST',
+            redirect: 'follow',
+            headers: {
+              'Content-Type': 'text/plain',
+            },
+            body: JSON.stringify({ method, ...data })
+          };
+        }
+        
+        console.log('Request URL:', url);
+        console.log('Request options:', options);
+        
+        const response = await fetchWithTimeout(url, options, 15000);
+        console.log('Response status:', response.status);
+        
+        // Coba baca sebagai text dulu
+        const text = await response.text();
+        console.log('Response text:', text.substring(0, 200));
+        
+        if (!text || text.trim() === '') {
+          throw new Error('Server mengembalikan response kosong');
+        }
+        
+        // Parse JSON
+        try {
+          const result = JSON.parse(text);
+          console.log('Parsed result:', result);
+          return result;
+        } catch (parseError) {
+          console.error('JSON parse error:', parseError);
+          throw new Error('Format response tidak valid: ' + text.substring(0, 100));
+        }
+        
+      } catch (error) {
+        console.error('API Error:', error);
+        
+        // Error messages yang lebih deskriptif
+        if (error.message === 'Request timeout') {
+          throw new Error('Koneksi timeout. Silakan coba lagi.');
+        } else if (error.message.includes('NetworkError') || error.message.includes('Failed to fetch')) {
+          throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet Anda.');
+        } else {
+          throw new Error(error.message || 'Terjadi kesalahan saat menghubungi server');
+        }
+      }
+    }
+
+    function showPasswordModal() {
+      document.getElementById('passwordModal').classList.add('active');
+      document.getElementById('passwordInput').focus();
+    }
+
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.remove('active');
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('passwordError').style.display = 'none';
+    }
+    
+    async function checkPassword() {
+      const password = document.getElementById('passwordInput').value;
+      const errorDiv = document.getElementById('passwordError');
+      const btn = document.querySelector('.password-section .btn');
+
+      if (!password) {
+        errorDiv.textContent = 'Silakan masukkan password!';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Memvalidasi...';
+      errorDiv.style.display = 'none';
+
+      try {
+        const result = await callAPI('validatePassword', { password });
+        
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+        
+        if (result.success) {
+          isLoggedIn = true;
+          closePasswordModal();
+          document.getElementById('uploadTab').style.display = 'block';
+          document.querySelector('.login-btn').textContent = 'Keluar';
+          document.querySelector('.login-btn').onclick = logout;
+          showTab('upload');
+          await loadUploadFormData();
+        } else {
+          errorDiv.textContent = 'Password salah!';
+          errorDiv.style.display = 'block';
+        }
+      } catch (error) {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+        errorDiv.textContent = error.message;
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      isLoggedIn = false;
+      document.getElementById('uploadTab').style.display = 'none';
+      document.querySelector('.login-btn').textContent = 'Login Guru';
+      document.querySelector('.login-btn').onclick = showPasswordModal;
+      showTab('perangkat');
+    }
+
+    document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+    
+    function showTab(tabName) {
+      const tabs = document.querySelectorAll('.tab');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabs.forEach(tab => tab.classList.remove('active'));
+      tabContents.forEach(content => content.classList.remove('active'));
+      
+      if (tabName === 'perangkat') {
+        tabs[0].classList.add('active');
+        document.getElementById('perangkatTab').classList.add('active');
+      } else if (tabName === 'upload' && isLoggedIn) {
+        document.getElementById('uploadTab').classList.add('active');
+        document.getElementById('uploadTabContent').classList.add('active');
+      }
+    }
+    
+    async function initializeApp() {
+      console.log('Initializing app...');
+      await loadAllRPPData();
+    }
+
+    async function loadUploadFormData() {
+      try {
+        const guruResult = await callAPI('getDataGuru');
+        if (guruResult.success) {
+          const select = document.getElementById('namaGuru');
+          select.innerHTML = '<option value="">-- Pilih Nama Guru --</option>';
+          Object.keys(guruResult.data).forEach(nama => {
+            const option = document.createElement('option');
+            option.value = nama;
+            option.textContent = nama;
+            select.appendChild(option);
+          });
+        }
+
+        const mapelResult = await callAPI('getMataPelajaranList');
+        if (mapelResult.success) {
+          const select = document.getElementById('mataPelajaran');
+          select.innerHTML = '<option value="">-- Pilih Mata Pelajaran --</option>';
+          mapelResult.data.forEach(mapel => {
+            const option = document.createElement('option');
+            option.value = mapel;
+            option.textContent = mapel;
+            select.appendChild(option);
+          });
+        }
+
+        const programResult = await callAPI('getProgramKeahlianList');
+        if (programResult.success) {
+          const select = document.getElementById('programKeahlian');
+          select.innerHTML = '<option value="">-- Pilih Program Keahlian --</option>';
+          programResult.data.forEach(program => {
+            const option = document.createElement('option');
+            option.value = program;
+            option.textContent = program;
+            select.appendChild(option);
+          });
+        }
+      } catch (error) {
+        console.error('Error loading form data:', error);
+      }
+    }
+
+    async function loadAllRPPData() {
+      try {
+        console.log('Loading all RPP data...');
+        const result = await callAPI('getAllData');
+        console.log('Data loaded:', result);
+        
+        if (result.success) {
+          allRPPData = result.data;
+          filteredData = result.data;
+          
+          loadFilterOptions(result.data);
+          displayData(result.data);
+        } else {
+          throw new Error(result.message || 'Gagal memuat data');
+        }
+      } catch (error) {
+        console.error('Error loading data:', error);
+        document.getElementById('rppGrid').innerHTML = 
+          '<div class="empty-state"><p style="color: white;">⚠️ Gagal memuat data: ' + error.message + '</p><p style="margin-top: 10px; font-size: 12px;">Silakan refresh halaman atau hubungi administrator</p></div>';
+      }
+    }
+
+    function loadFilterOptions(data) {
+      const mapelSet = new Set(data.map(row => row['Mata Pelajaran']).filter(v => v));
+      const mapelSelect = document.getElementById('filterMapel');
+      mapelSelect.innerHTML = '<option value="">-- Semua Mata Pelajaran --</option>';
+      [...mapelSet].sort().forEach(mapel => {
+        const option = document.createElement('option');
+        option.value = mapel;
+        option.textContent = mapel;
+        mapelSelect.appendChild(option);
+      });
+
+      const kelasSet = new Set(data.map(row => row['Kelas']).filter(v => v));
+      const kelasSelect = document.getElementById('filterKelas');
+      kelasSelect.innerHTML = '<option value="">-- Semua Kelas --</option>';
+      [...kelasSet].sort().forEach(kelas => {
+        const option = document.createElement('option');
+        option.value = kelas;
+        option.textContent = kelas;
+        kelasSelect.appendChild(option);
+      });
+
+      const programSet = new Set(data.map(row => row['Program Keahlian']).filter(v => v));
+      const programSelect = document.getElementById('filterProgram');
+      programSelect.innerHTML = '<option value="">-- Semua Program Keahlian --</option>';
+      [...programSet].sort().forEach(program => {
+        const option = document.createElement('option');
+        option.value = program;
+        option.textContent = program;
+        programSelect.appendChild(option);
+      });
+    }
+    
+    function resetFilter() {
+      document.getElementById('filterMapel').value = '';
+      document.getElementById('filterKelas').value = '';
+      document.getElementById('filterProgram').value = '';
+      filteredData = allRPPData;
+      displayData(filteredData);
+    }
+
+    function applyFilter() {
+      const mapel = document.getElementById('filterMapel').value;
+      const kelas = document.getElementById('filterKelas').value;
+      const program = document.getElementById('filterProgram').value;
+
+      filteredData = allRPPData.filter(row => {
+        if (mapel && row['Mata Pelajaran'] !== mapel) return false;
+        if (kelas && row['Kelas'] !== kelas) return false;
+        if (program && row['Program Keahlian'] !== program) return false;
+        return true;
+      });
+
+      displayData(filteredData);
+    }
+    
+    function displayData(data) {
+      const container = document.getElementById('rppGrid');
+      const infoText = document.getElementById('infoText');
+      
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="empty-state"><p>📚 Tidak ada data RPP yang sesuai dengan filter.</p></div>';
+        infoText.textContent = 'Total RPP: 0';
+        return;
+      }
+
+      infoText.textContent = `Total RPP: ${data.length}`;
+
+      let html = '';
+      data.forEach(row => {
+        const judul = row['Judul RPP'] || 'Tanpa Judul';
+        const mapel = row['Mata Pelajaran'] || '-';
+        const kelas = row['Kelas'] || '-';
+        const program = row['Program Keahlian'] || '-';
+        const guru = row['Nama Guru'] || '-';
+        const link = row['Link RPP'] || '#';
+        const downloads = row['Jumlah Download'] || 0;
+        
+        let tanggal = '-';
+        if (row['Tanggal Upload']) {
+          try {
+            const date = new Date(row['Tanggal Upload']);
+            tanggal = date.toLocaleDateString('id-ID', { 
+              day: 'numeric', 
+              month: 'short', 
+              year: 'numeric' 
+            });
+          } catch (e) {
+            console.warn('Error parsing date:', e);
+          }
+        }
+        
+        const escapedJudul = String(judul).replace(/'/g, "\\'").replace(/"/g, '\\"');
+        
+        html += `
+          <div class="rpp-card">
+            <div class="rpp-title">${judul}</div>
+            <div class="rpp-info"><strong>Mapel:</strong> ${mapel}</div>
+            <div class="rpp-info"><strong>Kelas:</strong> ${kelas}</div>
+            <div class="rpp-info"><strong>Program:</strong> ${program}</div>
+            <div class="rpp-footer">
+              <div style="font-size: 12px; color: #95a5a6;">
+                <div>${guru}</div>
+                <div>${tanggal}</div>
+                <div>📥 ${downloads} download</div>
+              </div>
+              <a href="${link}" target="_blank" class="download-link" onclick="trackDownload('${escapedJudul}')">
+                📥 Unduh
+              </a>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    async function trackDownload(judul) {
+      try {
+        await callAPI('incrementDownload', { judul });
+      } catch (error) {
+        console.error('Error tracking download:', error);
+      }
+    }
+    
+    function showMessage(type, message) {
+      const messageDiv = document.getElementById('uploadMessage');
+      messageDiv.className = 'message ' + type;
+      messageDiv.textContent = message;
+      messageDiv.style.display = 'block';
+      
+      setTimeout(() => {
+        messageDiv.style.display = 'none';
+      }, 5000);
+    }
+
+    document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const fileInput = document.getElementById('fileRPP');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showMessage('error', 'Silakan pilih file RPP!');
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        showMessage('error', 'Ukuran file terlalu besar! Maksimal 10MB.');
+        return;
+      }
+
+      const allowedTypes = ['application/pdf', 'application/msword', 
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!allowedTypes.includes(file.type)) {
+        showMessage('error', 'Format file tidak didukung! Gunakan PDF, DOC, atau DOCX.');
+        return;
+      }
+
+      const rppData = {
+        judulRPP: document.getElementById('judulRPP').value,
+        mataPelajaran: document.getElementById('mataPelajaran').value,
+        kelas: document.getElementById('kelas').value,
+        programKeahlian: document.getElementById('programKeahlian').value,
+        namaGuru: document.getElementById('namaGuru').value
+      };
+
+      const loadingDiv = document.querySelector('#uploadTabContent .loading');
+      const submitBtn = document.querySelector('#uploadForm button[type="submit"]');
+
+      loadingDiv.classList.remove('hidden');
+      submitBtn.disabled = true;
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const fileData = {
+          fileName: file.name,
+          mimeType: file.type,
+          data: e.target.result.split(',')[1]
+        };
+
+        try {
+          const result = await callAPI('uploadRPP', { rppData, fileData });
+          
+          loadingDiv.classList.add('hidden');
+          submitBtn.disabled = false;
+
+          if (result.success) {
+            showMessage('success', result.message || 'RPP berhasil diupload!');
+            document.getElementById('uploadForm').reset();
+            setTimeout(() => {
+              loadAllRPPData();
+              showTab('perangkat');
+            }, 1500);
+          } else {
+            showMessage('error', result.message || 'Gagal mengupload RPP');
+          }
+        } catch (error) {
+          loadingDiv.classList.add('hidden');
+          submitBtn.disabled = false;
+          showMessage('error', 'Terjadi kesalahan: ' + error.message);
+        }
+      };
+
+      reader.onerror = function() {
+        loadingDiv.classList.add('hidden');
+        submitBtn.disabled = false;
+        showMessage('error', 'Gagal membaca file!');
+      };
+
+      reader.readAsDataURL(file);
+    });
+    
+    // Initialize app when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeApp);
+    } else {
+      initializeApp();
+    }
+  </script>
+</body>
+</html>
